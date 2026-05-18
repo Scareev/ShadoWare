@@ -1,0 +1,91 @@
+[gd_scene load_steps=12 format=3 uid="uid://d371h76cddjwc"]
+
+[ext_resource type="Script" uid="uid://eafm4w1c2kvf" path="res://microgames/voyage.gd" id="1_g1wh5"]
+[ext_resource type="Texture2D" uid="uid://cikqtrswic1rr" path="res://microgames/space.jpg" id="2_7dud2"]
+[ext_resource type="Texture2D" uid="uid://134n1pxrli1c" path="res://microgames/stars.png" id="3_qgg4t"]
+[ext_resource type="Texture2D" uid="uid://4s3tvabglkhf" path="res://microgames/props/xodus.png" id="4_c13wj"]
+[ext_resource type="Texture2D" uid="uid://bky6rwjfee4kk" path="res://microgames/countdown/ONE.png" id="5_llc16"]
+[ext_resource type="Texture2D" uid="uid://bfuocaus7u506" path="res://microgames/timer/6-6.png" id="5_rivw3"]
+[ext_resource type="Texture2D" uid="uid://vmmhotyo4wt1" path="res://microgames/well_done/welldone.png" id="6_xxbmv"]
+[ext_resource type="Texture2D" uid="uid://cumk45sisjqj7" path="res://microgames/well_done/fail.png" id="7_8rh78"]
+[ext_resource type="AudioStream" uid="uid://cfwn6le54o78v" path="res://microgames/tracks/clock.mp3" id="8_c13wj"]
+[ext_resource type="AudioStream" uid="uid://rwn14qrk6qqv" path="res://microgames/tracks/mumble.mp3" id="9_4u8wy"]
+[ext_resource type="AudioStream" uid="uid://rq8815d5ci53" path="res://microgames/tracks/jump.ogg" id="10_4u8wy"]
+
+[node name="Voyage" type="Node2D"]
+script = ExtResource("1_g1wh5")
+
+[node name="Espaço" type="Sprite2D" parent="."]
+position = Vector2(456, 409)
+scale = Vector2(3.03088, 2.83788)
+texture = ExtResource("2_7dud2")
+
+[node name="Estrelas" type="Sprite2D" parent="."]
+position = Vector2(577, -76)
+scale = Vector2(1, 2)
+texture = ExtResource("3_qgg4t")
+
+[node name="Character" type="Sprite2D" parent="."]
+position = Vector2(588, 514)
+scale = Vector2(0.695313, 0.695313)
+texture = ExtResource("4_c13wj")
+
+[node name="Countdown" type="Sprite2D" parent="."]
+position = Vector2(571, 303)
+texture = ExtResource("5_llc16")
+
+[node name="Well_Done" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(596, 309)
+texture = ExtResource("6_xxbmv")
+
+[node name="Fail" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(596, 309)
+texture = ExtResource("7_8rh78")
+
+[node name="Clock" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_c13wj")
+
+[node name="Mumble" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_4u8wy")
+parameters/looping = true
+
+[node name="Countdown_Sound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(596, 309)
+
+[node name="Jump_Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_4u8wy")
+volume_db = 11.0
+pitch_scale = 0.81
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LabelInstrucao" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 11.0
+offset_right = 211.0
+offset_bottom = 60.0
+text = "APERTE BARRA DE ESPAÇO
+VÁRIAS VEZES!!!"
+
+[node name="LabelContador" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 769.0
+offset_top = 15.0
+offset_right = 859.0
+offset_bottom = 38.0
+text = "CONTADOR"
+
+[node name="Timer_Sprite" type="Sprite2D" parent="Control"]
+position = Vector2(1067, 556)
+scale = Vector2(0.289063, 0.289063)
+texture = ExtResource("5_rivw3")
+
+[node name="Timer" type="Timer" parent="."]

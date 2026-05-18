@@ -1,0 +1,87 @@
+[gd_scene load_steps=12 format=3 uid="uid://dmoeg1c72q0s5"]
+
+[ext_resource type="Script" uid="uid://btb25kdgadaev" path="res://microgames/dodge.gd" id="1_5mrpp"]
+[ext_resource type="Texture2D" uid="uid://iwnsv03obflw" path="res://icon.svg" id="2_87f3n"]
+[ext_resource type="Texture2D" uid="uid://vmmhotyo4wt1" path="res://microgames/well_done/welldone.png" id="3_6lhfi"]
+[ext_resource type="Texture2D" uid="uid://bky6rwjfee4kk" path="res://microgames/countdown/ONE.png" id="3_hvoj7"]
+[ext_resource type="Texture2D" uid="uid://4s3tvabglkhf" path="res://microgames/props/xodus.png" id="3_ysqi3"]
+[ext_resource type="Texture2D" uid="uid://cumk45sisjqj7" path="res://microgames/well_done/fail.png" id="4_fg411"]
+[ext_resource type="AudioStream" uid="uid://cfwn6le54o78v" path="res://microgames/tracks/clock.mp3" id="5_hvoj7"]
+[ext_resource type="AudioStream" uid="uid://rwn14qrk6qqv" path="res://microgames/tracks/mumble.mp3" id="6_ysqi3"]
+[ext_resource type="AudioStream" uid="uid://rq8815d5ci53" path="res://microgames/tracks/jump.ogg" id="7_ubkby"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvoj7"]
+size = Vector2(127, 130)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7x3sy"]
+size = Vector2(115.531, 111.906)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_5mrpp")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(542, 341)
+
+[node name="Character" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("2_87f3n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.5, -2)
+shape = SubResource("RectangleShape2D_hvoj7")
+
+[node name="Tiro" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Tiro"]
+position = Vector2(403, 453)
+scale = Vector2(0.249398, 0.249398)
+texture = ExtResource("3_ysqi3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tiro"]
+position = Vector2(401, 452)
+shape = SubResource("RectangleShape2D_7x3sy")
+
+[node name="LabelInstrucao" type="Label" parent="."]
+offset_left = 581.0
+offset_top = 47.0
+offset_right = 627.0
+offset_bottom = 70.0
+text = "PULA "
+
+[node name="LabelContador" type="Label" parent="."]
+offset_left = 980.0
+offset_top = 56.0
+offset_right = 1070.0
+offset_bottom = 79.0
+text = "CONTADOR"
+
+[node name="Countdown" type="Sprite2D" parent="."]
+position = Vector2(604, 309)
+texture = ExtResource("3_hvoj7")
+
+[node name="Well_Done" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(596, 309)
+texture = ExtResource("3_6lhfi")
+
+[node name="Fail" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(596, 309)
+texture = ExtResource("4_fg411")
+
+[node name="Clock" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_hvoj7")
+
+[node name="Mumble" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_ysqi3")
+parameters/looping = true
+
+[node name="Countdown_Sound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(596, 309)
+
+[node name="Jump_Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_ubkby")
+volume_db = 11.0
+pitch_scale = 0.81
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Tiro" to="." method="_on_tiro_body_entered"]

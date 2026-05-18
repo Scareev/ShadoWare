@@ -1,0 +1,100 @@
+[gd_scene load_steps=10 format=3 uid="uid://ce5nse3rkx7y6"]
+
+[ext_resource type="Script" uid="uid://cg1nx5151u5ke" path="res://game_manager.gd" id="1_70yv6"]
+[ext_resource type="Script" uid="uid://suykvdjifu3r" path="res://game_manager_ui.gd" id="1_smx3j"]
+[ext_resource type="Texture2D" uid="uid://cncigntkvilrs" path="res://microgames/vidas/frame3.png" id="3_vk86k"]
+[ext_resource type="Texture2D" uid="uid://g56ndhcy8brk" path="res://microgames/vidas/frame2.png" id="4_shwjl"]
+[ext_resource type="Texture2D" uid="uid://duu8ltc0qceoh" path="res://microgames/vidas/frame1.png" id="5_eakoi"]
+[ext_resource type="AudioStream" uid="uid://dig6t3gbdjx7g" path="res://microgames/tracks/(enfosi) the last smile.ogg" id="6_shwjl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vk86k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_eakoi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vk86k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_shwjl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shwjl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_vk86k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_shwjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eakoi")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eakoi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_eakoi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_shwjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vk86k")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_smx3j")
+
+[node name="game_manager" type="Node" parent="."]
+script = ExtResource("1_70yv6")
+
+[node name="Vida_3" type="AnimatedSprite2D" parent="game_manager"]
+position = Vector2(798, 294.433)
+scale = Vector2(1.42421, 1.42421)
+sprite_frames = SubResource("SpriteFrames_vk86k")
+
+[node name="Vida_2" type="AnimatedSprite2D" parent="game_manager"]
+position = Vector2(583, 289.433)
+scale = Vector2(1.47083, 1.47083)
+sprite_frames = SubResource("SpriteFrames_shwjl")
+
+[node name="Vida_1" type="AnimatedSprite2D" parent="game_manager"]
+position = Vector2(379, 294.433)
+scale = Vector2(1.46667, 1.46667)
+sprite_frames = SubResource("SpriteFrames_eakoi")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="game_manager"]
+stream = ExtResource("6_shwjl")
+
+[node name="LabelProximo" type="Label" parent="game_manager"]
+offset_left = 562.0
+offset_top = 477.0
+offset_right = 650.0
+offset_bottom = 507.0
+text = "PROXIMO"
+
+[node name="LabelPontos" type="Label" parent="game_manager"]
+offset_left = 493.0
+offset_top = 46.0
+offset_right = 559.0
+offset_bottom = 69.0
+scale = Vector2(3, 3)
+text = "PONTOS"
+
+[node name="Timer" type="Timer" parent="game_manager"]
